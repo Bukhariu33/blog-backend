@@ -1,28 +1,21 @@
 const app = require('./src/app');
-const {Client} = require('pg')
+const sequelize = require('./src/config/db');
 
-const connection = new Client({
-    host:'127.0.0.1',
-    user:'postgres',
-    port:5432,
-    password:'uzair123',
-    database:'blog'
-})
+// Import models to sync relationships
+require('./src/models/post');
+require('./src/models/comment');
 
+(async () => {
+  try {
+    await sequelize.authenticate();
+    console.log('✅ Database connected successfully.');
 
-console.log('Connection object:', connection); // 👈 Check what’s inside
+    await sequelize.sync({ alter: true });
+    console.log('✅ Tables created or updated successfully.');
 
-// Connect to the database
-connection.connect()
-  .then(() => {
-    console.log('Database connected successfully');
-
-    // Start server only after DB connection
     const PORT = 5000;
-    app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error('Database connection failed:', err);
-  });
+    app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
+  } catch (error) {
+    console.error('❌ Database connection failed:', error);
+  }
+})();

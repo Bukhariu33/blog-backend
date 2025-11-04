@@ -1,14 +1,9 @@
-const {Client} = require('pg')
+const { Sequelize } = require('sequelize');
 
-const connection = new Client({
-    host:'127.0.0.1',
-    user:'postgres',
-    port:5432,
-    password:'uzair123',
-    database:'blog'
-})
+const sequelize = new Sequelize('blog', 'postgres', 'uzair123', {
+  host: '127.0.0.1',
+  dialect: 'postgres',
+  logging: false, 
+});
 
-
-// connection.connect().then(()=>console.log('connected'))
-
-module.exports = connection;
+module.exports = sequelize;
